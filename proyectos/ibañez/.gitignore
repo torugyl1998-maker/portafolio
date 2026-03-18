@@ -1,0 +1,13 @@
+# Archivos de dependencias
+node_modules/
+
+# Archivos de build
+dist/
+build/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de log
+*.log

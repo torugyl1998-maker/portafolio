@@ -1,0 +1,16 @@
+# Ignore heavy assets and documentation not needed for the web portfolio source code
+*.pdf
+*.docx
+*.rar
+*.zip
+*.xlsx
+
+# Ignore nested videos (if any)
+video/
+*.mp4
+*.webm
+
+# Ignore Node.js / React build artifacts (just in case)
+node_modules/
+build/
+.DS_Store

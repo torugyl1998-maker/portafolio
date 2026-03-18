@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obras Civiles HG S.A.S. | Construyendo con el respaldo de una familia comprometida</title>
+    <link rel="icon" href="https://i.postimg.cc/kMz6q8T9/Gemini-Generated-Image-uc51onuc51onuc51-removebg-preview.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --asphalt-black: #0a0a0a;
+            --safety-orange: #ff6b00;
+            --energy-yellow: #ffc400;
+            --concrete-gray: #2a2a2a;
+            --whatsapp-green: #25D366;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--asphalt-black);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .industrial-font {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        
+        .asphalt-texture {
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, #1a1a1a 0px, #1a1a1a 2px, #0a0a0a 2px, #0a0a0a 4px);
+        }
+        
+        .construction-grid {
+            background-image: 
+                linear-gradient(rgba(255, 107, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 0, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3), 0 0 40px rgba(255, 107, 0, 0.1);
+        }
+        
+        .machine-silhouette {
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+        
+        .road-line {
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                var(--safety-orange) 50px,
+                var(--safety-orange) 100px
+            );
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .family-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .family-card:hover {
+            border-color: var(--safety-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+        }
+        
+        .service-hex {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            transition: all 0.4s ease;
+        }
+        
+        .service-hex:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--safety-orange), var(--energy-yellow));
+        }
+        
+        .pulse-safety {
+            animation: pulse-orange 2s infinite;
+        }
+        
+        @keyframes pulse-orange {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(255, 107, 0, 0); }
+        }
+        
+        .typewriter::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .parallax-road {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--safety-orange) 0%, var(--energy-yellow) 50%, var(--safety-orange) 100%);
+            animation: roadMove 20s linear infinite;
+        }
+        
+        @keyframes roadMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* WhatsApp Button Styles */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: slideInWhatsApp 0.5s ease-out, float 3s ease-in-out infinite;
+        }
+
+        @keyframes slideInWhatsApp {
+            0% {
+                transform: translateX(100px) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .whatsapp-button {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6), 0 0 20px rgba(37, 211, 102, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .whatsapp-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulse-whatsapp 2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%) translateX(10px);
+            background: #1a1a1a;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 6px 0 6px 6px;
+            border-style: solid;
+            border-color: transparent transparent transparent #1a1a1a;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .whatsapp-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0a0a0a;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-button {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .whatsapp-tooltip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/573016087734?text=Hola%20Obras%20Civiles%20HG%2C%20estoy%20interesado%20en%20sus%20servicios%20de%20construcci%C3%B3n" target="_blank" class="whatsapp-button" aria-label="Contactar por WhatsApp">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span class="whatsapp-notification">1</span>
+        </a>
+        <div class="whatsapp-tooltip">
+            <span class="text-orange-500 font-bold">¡Hablemos!</span> Cotice su obra aquí
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-orange-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-yellow-400 rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="https://i.postimg.cc/kMz6q8T9/Gemini-Generated-Image-uc51onuc51onuc51-removebg-preview.png" alt="Logo HG" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold industrial-font tracking-wider text-white">HG</span>
+                        <span class="text-xs block text-orange-500 tracking-widest">OBRAS CIVILES</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-300 hover:text-orange-500 transition-colors text-sm uppercase tracking-wider">Inicio</a>
+                    <a href="#historia" class="text-gray-300 hover:text-orange-500 transition-colors text-sm uppercase tracking-wider">Historia</a>
+                    <a href="#servicios" class="text-gray-300 hover:text-orange-500 transition-colors text-sm uppercase tracking-wider">Servicios</a>
+                    <a href="#portafolio" class="text-gray-300 hover:text-orange-500 transition-colors text-sm uppercase tracking-wider">Portafolio</a>
+                    <a href="#equipo" class="text-gray-300 hover:text-orange-500 transition-colors text-sm uppercase tracking-wider">Equipo</a>
+                    <a href="#contacto" class="bg-orange-500 hover:bg-orange-600 text-black px-6 py-2 rounded-none font-bold transition-all transform hover:scale-105">CONTÁCTENOS</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 backdrop-blur-md border-b border-orange-500/20 absolute w-full left-0 top-20">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-orange-500 block px-3 py-2 rounded-md text-base font-medium border-b border-white/5">Inicio</a>
+                <a href="#historia" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-orange-500 block px-3 py-2 rounded-md text-base font-medium border-b border-white/5">Historia</a>
+                <a href="#servicios" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-orange-500 block px-3 py-2 rounded-md text-base font-medium border-b border-white/5">Servicios</a>
+                <a href="#portafolio" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-orange-500 block px-3 py-2 rounded-md text-base font-medium border-b border-white/5">Portafolio</a>
+                <a href="#equipo" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-orange-500 block px-3 py-2 rounded-md text-base font-medium border-b border-white/5">Equipo</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="text-orange-500 font-bold block px-3 py-2 rounded-md text-base mt-4">CONTÁCTENOS</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden asphalt-texture">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black"></div>
+        
+        <!-- Animated Construction Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 border-2 border-orange-500/20 rounded-full animate-pulse"></div>
+        <div class="absolute bottom-40 right-20 w-64 h-64 border border-yellow-500/10 rotate-45"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block">
+                <span class="text-orange-500 text-sm tracking-[0.3em] uppercase font-bold border border-orange-500/30 px-4 py-2 rounded-full bg-black/50 backdrop-blur-sm">
+                    NIT: 901.913.292-0 • Bogotá, Colombia
+                </span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 industrial-font leading-tight">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400 typewriter" id="hero-title">CONSTRUYENDO</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400 mt-2">EL FUTURO</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                Con el respaldo de una familia comprometida. Especialistas en infraestructura vial, pavimentación y obras civiles en el centro de Colombia.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#servicios" class="group relative px-8 py-4 bg-orange-500 text-black font-bold text-lg overflow-hidden transition-all hover:scale-105">
+                    <span class="relative z-10">NUESTROS SERVICIOS</span>
+                    <div class="absolute inset-0 bg-yellow-400 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </a>
+                <a href="#contacto" class="px-8 py-4 border-2 border-white/30 text-white font-bold text-lg hover:border-orange-500 hover:text-orange-500 transition-all">
+                    COTICE SU OBRA
+                </a>
+            </div>
+        </div>
+        
+        <!-- Road Animation at Bottom -->
+        <div class="absolute bottom-0 w-full h-20 overflow-hidden">
+            <div class="parallax-road"></div>
+            <div class="absolute bottom-0 w-full h-8 bg-gradient-to-t from-black to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="historia" class="py-24 bg-neutral-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-orange-500 text-sm font-bold tracking-widest uppercase mb-4">Reseña Histórica</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-8 industrial-font leading-tight">
+                        LEGADO Y<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400">TRAYECTORIA</span>
+                    </h3>
+                    
+                    <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                        <p class="border-l-4 border-orange-500 pl-6">
+                            Constituida formalmente en <strong class="text-white">febrero de 2025</strong> en Bogotá D.C., consolidando décadas de experiencia técnica en infraestructura vial colombiana.
+                        </p>
+                        <p>
+                            Surgimos de la visión empresarial de <strong class="text-orange-400">Héctor Alonso Gil Martínez</strong>, quien tras años de liderar cuadrillas especializadas en pavimentación, institucionalizó el conocimiento familiar.
+                        </p>
+                        <p>
+                            HG S.A.S. representa la evolución de un legado técnico hacia una organización estructurada, enfocada en profesionalizar el suministro de mano de obra calificada y maquinaria especializada.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 flex items-center justify-center text-black font-bold text-2xl industrial-font">
+                            25+
+                        </div>
+                        <div>
+                            <p class="text-white font-bold">Años de Experiencia</p>
+                            <p class="text-gray-500 text-sm">En el sector de la construcción</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-orange-500 to-yellow-400 rounded-lg opacity-20 blur-lg"></div>
+                    <div class="relative bg-neutral-800 p-8 rounded-lg border border-white/10">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-4">
+                                <div class="h-32 bg-neutral-700 rounded machine-silhouette flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-orange-500/50" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="h-48 bg-neutral-700 rounded machine-silhouette bg-gradient-to-b from-neutral-700 to-neutral-800"></div>
+                            </div>
+                            <div class="space-y-4 mt-8">
+                                <div class="h-48 bg-neutral-700 rounded machine-silhouette bg-gradient-to-b from-neutral-800 to-neutral-700"></div>
+                                <div class="h-32 bg-neutral-700 rounded machine-silhouette flex items-center justify-center">
+                                    <div class="w-12 h-12 border-4 border-orange-500/30 rounded-full border-t-orange-500 animate-spin"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <p class="text-orange-500 font-bold tracking-widest uppercase text-sm">Fundación 2025</p>
+                            <p class="text-white text-2xl font-bold industrial-font">BOGOTÁ D.C.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="py-24 bg-black construction-grid relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold industrial-font mb-4">FILOSOFÍA CORPORATIVA</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-orange-500 to-yellow-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Misión -->
+                <div class="family-card p-8 rounded-lg scroll-reveal group">
+                    <div class="w-16 h-16 bg-orange-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-orange-500 transition-colors duration-300">
+                        <svg class="w-8 h-8 text-orange-500 group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-orange-500 industrial-font">MISIÓN</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Proveer soluciones integrales en infraestructura vial y urbanismo mediante mano de obra altamente calificada y maquinaria especializada. Transformamos el entorno a través de pavimentaciones, ciclorrutas y obras civiles con los más altos estándares de ingeniería.
+                    </p>
+                </div>
+                
+                <!-- Visión -->
+                <div class="family-card p-8 rounded-lg scroll-reveal group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-yellow-400/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-yellow-400 transition-colors duration-300">
+                        <svg class="w-8 h-8 text-yellow-400 group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400 industrial-font">VISIÓN 2030</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Seremos reconocidos como la empresa líder en soluciones viales en la región central de Colombia (Bogotá, Cundinamarca y Boyacá), posicionándonos como el aliado estratégico predilecto de constructoras y entidades gubernamentales.
+                    </p>
+                </div>
+                
+                <!-- Valores -->
+                <div class="family-card p-8 rounded-lg scroll-reveal" style="transition-delay: 200ms;">
+                    <h3 class="text-2xl font-bold mb-6 text-white industrial-font">VALORES</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div>
+                                <strong class="text-white block">Unidad Familiar</strong>
+                                <span class="text-gray-500 text-sm">Confianza y lealtad como base</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div>
+                                <strong class="text-white block">Cumplimiento</strong>
+                                <span class="text-gray-500 text-sm">Rigurosidad en plazos contractuales</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div>
+                                <strong class="text-white block">Seguridad</strong>
+                                <span class="text-gray-500 text-sm">Integridad física prioridad absoluta</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div>
+                                <strong class="text-white block">Excelencia Técnica</strong>
+                                <span class="text-gray-500 text-sm">Especialización en cada proceso</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-24 bg-neutral-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-orange-500 text-sm font-bold tracking-widest uppercase mb-4">Capacidad Técnica</h2>
+                <h3 class="text-4xl md:text-5xl font-bold industrial-font">NUESTRAS ESPECIALIDADES</h3>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Cobertura: Bogotá D.C., Cundinamarca (Sabana Norte) y Boyacá</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="group relative h-80 scroll-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-b from-neutral-800 to-neutral-900 rounded-lg border border-white/5 group-hover:border-orange-500/50 transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl group-hover:bg-orange-500/20 transition-all"></div>
+                        <div class="p-8 h-full flex flex-col justify-between relative z-10">
+                            <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 7m0 13V7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2 industrial-font">PAVIMENTACIÓN VIAL</h4>
+                                <p class="text-gray-400 text-sm">Mezcla asfáltica y concreto rígido. Alta resistencia y durabilidad para vías de alto tráfico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="group relative h-80 scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 bg-gradient-to-b from-neutral-800 to-neutral-900 rounded-lg border border-white/5 group-hover:border-orange-500/50 transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-400/10 rounded-full blur-2xl group-hover:bg-yellow-400/20 transition-all"></div>
+                        <div class="p-8 h-full flex flex-col justify-between relative z-10">
+                            <div class="w-16 h-16 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2 industrial-font">URBANISMO MUNICIPAL</h4>
+                                <p class="text-gray-400 text-sm">Andenes, sardineles y espacio público. Transformación integral de zonas urbanas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="group relative h-80 scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-gradient-to-b from-neutral-800 to-neutral-900 rounded-lg border border-white/5 group-hover:border-orange-500/50 transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-2xl group-hover:bg-green-500/20 transition-all"></div>
+                        <div class="p-8 h-full flex flex-col justify-between relative z-10">
+                            <div class="w-16 h-16 bg-green-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2 industrial-font">MOVILIDAD SOSTENIBLE</h4>
+                                <p class="text-gray-400 text-sm">Ciclorrutas y vías para transporte alternativo. Compromiso con el medio ambiente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="group relative h-80 scroll-reveal" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-gradient-to-b from-neutral-800 to-neutral-900 rounded-lg border border-white/5 group-hover:border-orange-500/50 transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
+                        <div class="p-8 h-full flex flex-col justify-between relative z-10">
+                            <div class="w-16 h-16 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2 industrial-font">OBRAS CIVILES MENORES</h4>
+                                <p class="text-gray-400 text-sm">Box coulverts y sistemas de drenaje. Soluciones hidráulicas integrales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portafolio" class="py-24 bg-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-orange-500 text-sm font-bold tracking-widest uppercase mb-4">Nuestra Experiencia</h2>
+                <h3 class="text-4xl md:text-5xl font-bold industrial-font mb-4">OBRAS REALIZADAS</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-orange-500 to-yellow-400 mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div onclick="openModal(0)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1000&auto=format&fit=crop" alt="Pavimentación Vía Principal" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Pavimentación Vía Principal</h4>
+                        <p class="text-orange-500 text-sm">Bogotá D.C.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div onclick="openModal(1)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1498084393753-b411b2d26b34?q=80&w=1000&auto=format&fit=crop" alt="Adecuación Espacio Público" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Adecuación Espacio Público</h4>
+                        <p class="text-orange-500 text-sm">Cundinamarca</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div onclick="openModal(2)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ce2ac3?q=80&w=1000&auto=format&fit=crop" alt="Mantenimiento Vial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Mantenimiento Vial</h4>
+                        <p class="text-orange-500 text-sm">Boyacá</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div onclick="openModal(3)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1000&auto=format&fit=crop" alt="Construcción de Andenes" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Construcción de Andenes</h4>
+                        <p class="text-orange-500 text-sm">Sabana Norte</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div onclick="openModal(4)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer" style="transition-delay: 400ms;">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1000&auto=format&fit=crop" alt="Infraestructura Hidráulica" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Infraestructura Hidráulica</h4>
+                        <p class="text-orange-500 text-sm">Bogotá D.C.</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div onclick="openModal(5)" class="group relative h-64 rounded-lg overflow-hidden scroll-reveal cursor-pointer" style="transition-delay: 500ms;">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1000&auto=format&fit=crop" alt="Señalización Vial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold text-white industrial-font">Señalización Vial</h4>
+                        <p class="text-orange-500 text-sm">Cundinamarca</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipo" class="py-24 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 construction-grid opacity-30"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold industrial-font mb-4">ESTRUCTURA ORGANIZATIVA</h2>
+                <p class="text-orange-500 text-lg">Una familia comprometida con la excelencia</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Héctor Alonso -->
+                <div class="family-card p-6 rounded-lg text-center scroll-reveal group">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 p-1">
+                        <div class="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center text-2xl font-bold text-white">
+                            HG
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Héctor Alonso<br>Gil Martínez</h4>
+                    <p class="text-orange-500 text-sm font-bold mb-2">GERENCIA GENERAL</p>
+                    <p class="text-gray-500 text-xs">Dirección estratégica y supervisión técnica</p>
+                </div>
+                
+                <!-- Leidy Gil -->
+                <div class="family-card p-6 rounded-lg text-center scroll-reveal group" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 p-1">
+                        <div class="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center text-2xl font-bold text-white">
+                            LG
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Leidy Gil</h4>
+                    <p class="text-orange-500 text-sm font-bold mb-2">GESTIÓN HUMANA</p>
+                    <p class="text-gray-500 text-xs">Selección de talento y cultura organizacional</p>
+                </div>
+                
+                <!-- Juan Gil -->
+                <div class="family-card p-6 rounded-lg text-center scroll-reveal group" style="transition-delay: 200ms;">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 p-1">
+                        <div class="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center text-2xl font-bold text-white">
+                            JG
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Juan Gil</h4>
+                    <p class="text-orange-500 text-sm font-bold mb-2">DIRECCIÓN SST</p>
+                    <p class="text-gray-500 text-xs">Seguridad y salud ocupacional</p>
+                </div>
+                
+                <!-- Contable -->
+                <div class="family-card p-6 rounded-lg text-center scroll-reveal group" style="transition-delay: 300ms;">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 p-1">
+                        <div class="w-full h-full rounded-full bg-neutral-800 flex items-center justify-center text-2xl font-bold text-white">
+                            CT
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Departamento<br>Contable</h4>
+                    <p class="text-orange-500 text-sm font-bold mb-2">GESTIÓN FINANCIERA</p>
+                    <p class="text-gray-500 text-xs">Transparencia tributaria</p>
+                </div>
+            </div>
+            
+            <!-- Operative Team -->
+            <div class="bg-neutral-900/50 rounded-lg p-8 border border-white/5 scroll-reveal">
+                <h4 class="text-center text-xl font-bold text-white mb-6 industrial-font">EQUIPO OPERATIVO CERTIFICADO</h4>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-neutral-800 px-6 py-3 rounded-full border border-orange-500/20 text-gray-300">
+                        <span class="text-orange-500 font-bold">Yeison Gil</span> - Oficial de Obra
+                    </div>
+                    <div class="bg-neutral-800 px-6 py-3 rounded-full border border-orange-500/20 text-gray-300">
+                        <span class="text-orange-500 font-bold">David Ariza</span> - Oficial de Obra
+                    </div>
+                    <div class="bg-neutral-800 px-6 py-3 rounded-full border border-orange-500/20 text-gray-300">
+                        <span class="text-orange-500 font-bold">Alberto Gil</span> - Oficial de Obra
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="py-24 bg-neutral-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold industrial-font mb-6">
+                        COMPROMISO<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-yellow-400">NORMATIVO</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Cumplimiento riguroso con la legislación colombiana y estándares internacionales de seguridad y calidad.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 bg-black/30 rounded-lg border-l-4 border-orange-500">
+                            <div class="pulse-safety w-3 h-3 rounded-full bg-orange-500"></div>
+                            <div>
+                                <h4 class="text-white font-bold">Decreto 1072 de 2015</h4>
+                                <p class="text-gray-500 text-sm">Sistema de Gestión de Seguridad y Salud en el Trabajo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-4 bg-black/30 rounded-lg border-l-4 border-yellow-400">
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div>
+                                <h4 class="text-white font-bold">Normatividad IDU e INVÍAS</h4>
+                                <p class="text-gray-500 text-sm">Estándares de infraestructura vial urbana y nacional</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-4 bg-black/30 rounded-lg border-l-4 border-red-500">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div>
+                                <h4 class="text-white font-bold">Política de Cero Tolerancia</h4>
+                                <p class="text-gray-500 text-sm">Alcohol y Drogas en sitios de trabajo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-yellow-400/20 rounded-lg blur-xl"></div>
+                    <div class="relative bg-black p-8 rounded-lg border border-orange-500/20">
+                        <div class="grid grid-cols-2 gap-6 text-center">
+                            <div class="p-4">
+                                <div class="text-4xl font-bold text-orange-500 industrial-font mb-2">100%</div>
+                                <p class="text-gray-400 text-sm">Cumplimiento Normativo</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-4xl font-bold text-yellow-400 industrial-font mb-2">0</div>
+                                <p class="text-gray-400 text-sm">Accidentes Laborales</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-4xl font-bold text-white industrial-font mb-2">24/7</div>
+                                <p class="text-gray-400 text-sm">Supervisión SST</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-4xl font-bold text-orange-500 industrial-font mb-2">ISO</div>
+                                <p class="text-gray-400 text-sm">Estándares de Calidad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-neutral-900 to-black"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="scroll-reveal">
+                    <h2 class="text-orange-500 text-sm font-bold tracking-widest uppercase mb-4">Contacto</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold industrial-font mb-6">CONSTRUYAMOS<br>JUNTOS</h3>
+                    <p class="text-gray-400 text-lg mb-8">
+                        Estamos listos para ser su aliado estratégico en proyectos de infraestructura vial y obras civiles en Bogotá, Cundinamarca y Boyacá.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Ubicación</h4>
+                                <p class="text-gray-400">Bogotá D.C., Colombia</p>
+                                <p class="text-orange-500 text-sm mt-1">Cobertura: Bogotá, Cundinamarca (Sabana Norte) y Boyacá</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">NIT</h4>
+                                <p class="text-gray-400 font-mono">901.913.292-0</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">WhatsApp</h4>
+                                <p class="text-gray-400">Contacto directo y cotizaciones</p>
+                                <a href="https://wa.me/573016087734" target="_blank" class="text-green-500 hover:text-green-400 text-sm mt-1 inline-flex items-center gap-2 transition-colors">
+                                    <span>Escríbanos ahora</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-reveal">
+                    <form class="space-y-6 bg-neutral-900/50 p-8 rounded-lg border border-white/5" onsubmit="event.preventDefault(); alert('Gracias por su mensaje. Nos pondremos en contacto pronto.');">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 text-sm mb-2">Nombre</label>
+                                <input type="text" class="w-full bg-black border border-white/10 rounded px-4 py-3 text-white focus:border-orange-500 focus:outline-none transition-colors" placeholder="Su nombre">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 text-sm mb-2">Empresa</label>
+                                <input type="text" class="w-full bg-black border border-white/10 rounded px-4 py-3 text-white focus:border-orange-500 focus:outline-none transition-colors" placeholder="Su empresa">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Correo Electrónico</label>
+                            <input type="email" class="w-full bg-black border border-white/10 rounded px-4 py-3 text-white focus:border-orange-500 focus:outline-none transition-colors" placeholder="correo@empresa.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Tipo de Proyecto</label>
+                            <select class="w-full bg-black border border-white/10 rounded px-4 py-3 text-white focus:border-orange-500 focus:outline-none transition-colors">
+                                <option>Pavimentación Vial</option>
+                                <option>Urbanismo Municipal</option>
+                                <option>Ciclorrutas</option>
+                                <option>Obras Civiles Menores</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Mensaje</label>
+                            <textarea rows="4" class="w-full bg-black border border-white/10 rounded px-4 py-3 text-white focus:border-orange-500 focus:outline-none transition-colors" placeholder="Describa su proyecto..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-yellow-400 text-black font-bold py-4 rounded hover:shadow-lg hover:shadow-orange-500/25 transition-all transform hover:scale-[1.02]">
+                            ENVIAR SOLICITUD
+                        </button>
+                        <div class="text-center pt-4 border-t border-white/5">
+                            <p class="text-gray-500 text-sm mb-2">¿Prefiere contacto inmediato?</p>
+                            <a href="https://wa.me/573XXXXXXXXX?text=Hola%20Obras%20Civiles%20HG%2C%20estoy%20interesado%20en%20sus%20servicios" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-6 rounded transition-all transform hover:scale-105">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                                </svg>
+                                Contactar por WhatsApp
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-yellow-400 rounded-full flex items-center justify-center">
+                        <span class="text-black font-bold industrial-font">HG</span>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold industrial-font">OBRAS CIVILES HG S.A.S.</p>
+                        <p class="text-gray-500 text-sm">NIT: 901.913.292-0</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 text-sm">Construyendo con el respaldo de una familia comprometida</p>
+                    <p class="text-orange-500 text-sm mt-1">Bogotá, Colombia © 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal (Lightbox) -->
+    <div id="projectModal" class="fixed inset-0 z-[60] hidden bg-black/95 backdrop-blur-sm overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="relative w-full max-w-6xl bg-neutral-900 rounded-2xl overflow-hidden shadow-2xl border border-orange-500/20 flex flex-col lg:flex-row">
+                
+                <!-- Close Button -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 bg-black/50 rounded-full text-white hover:text-orange-500 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <!-- Image Carousel Section (Left/Top) -->
+                <div class="lg:w-2/3 relative bg-black h-[400px] lg:h-[600px] group">
+                    <img id="modalImage" src="" alt="Project Image" class="w-full h-full object-cover transition-opacity duration-300">
+                    
+                    <!-- Navigation Buttons -->
+                    <button onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-black/50 text-white rounded-full hover:bg-orange-500 transition-colors opacity-0 group-hover:opacity-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-black/50 text-white rounded-full hover:bg-orange-500 transition-colors opacity-0 group-hover:opacity-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    
+                    <!-- Indicators -->
+                    <div id="imageIndicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2"></div>
+                </div>
+
+                <!-- Info Section (Right/Bottom) -->
+                <div class="lg:w-1/3 p-8 lg:p-12 flex flex-col justify-center bg-neutral-900">
+                    <div class="mb-6">
+                        <span id="modalDate" class="text-orange-500 text-sm font-bold tracking-widest uppercase mb-2 block">FECHA</span>
+                        <h3 id="modalTitle" class="text-3xl font-bold text-white industrial-font mb-2">TITULO</h3>
+                        <p id="modalLocation" class="text-gray-400 text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span class="location-text">Ubicación</span>
+                        </p>
+                    </div>
+                    
+                    <div class="w-12 h-1 bg-gradient-to-r from-orange-500 to-yellow-400 mb-6"></div>
+                    
+                    <p id="modalDescription" class="text-gray-300 leading-relaxed mb-8">Descripción...</p>
+
+                    <div class="mt-auto">
+                        <a href="#contacto" onclick="closeModal()" class="inline-block w-full text-center px-6 py-3 border border-orange-500 text-orange-500 font-bold hover:bg-orange-500 hover:text-black transition-all uppercase tracking-wider text-sm">Cotizar Proyecto Similar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Typewriter effect for hero
+        const heroTitle = document.getElementById('hero-title');
+        const text = heroTitle.textContent;
+        heroTitle.textContent = '';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < text.length) {
+                heroTitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        setTimeout(typeWriter, 500);
+        
+        // Scroll reveals
+        gsap.utils.toArray('.scroll-reveal').forEach((element, i) => {
+            gsap.fromTo(element, 
+                {
+                    opacity: 0,
+                    y: 30
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-road');
+            if (parallax) {
+                parallax.style.transform = `translateX(${-scrolled * 0.5}px)`;
+            }
+        });
+
+        // --- PORTFOLIO MODAL LOGIC ---
+        const projects = [
+            {
+                title: "Pavimentación Vía Principal",
+                location: "Bogotá D.C.",
+                date: "ENERO 2024",
+                description: "Rehabilitación integral de 5 kilómetros de malla vial arterial. El proyecto incluyó fresado de carpeta existente, mejoramiento de la estructura de pavimento, instalación de mezcla asfáltica en caliente MDC-19 y señalización horizontal definitiva.",
+                images: [
+                    "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1584463673573-1767e5057841?q=80&w=1000&auto=format&fit=crop"
+                ]
+            },
+            {
+                title: "Adecuación Espacio Público",
+                location: "Cundinamarca",
+                date: "MARZO 2024",
+                description: "Transformación urbana de 2,500 m² de espacio público. Construcción de plazoletas en adoquín, instalación de mobiliario urbano, zonas verdes y sistemas de iluminación solar para el disfrute de la comunidad.",
+                images: [
+                    "https://images.unsplash.com/photo-1498084393753-b411b2d26b34?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1470723710355-95304d8aece4?q=80&w=1000&auto=format&fit=crop"
+                ]
+            },
+            {
+                title: "Mantenimiento Vial",
+                location: "Boyacá",
+                date: "DICIEMBRE 2023",
+                description: "Ejecución de plan de mantenimiento rutinario y periódico. Actividades de parcheo técnico, sello de fisuras, limpieza de obras de drenaje y rocería en corredores viales departamentales.",
+                images: [
+                    "https://images.unsplash.com/photo-1590486803833-1c5dc8ce2ac3?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1000&auto=format&fit=crop"
+                ]
+            },
+            {
+                title: "Construcción de Andenes",
+                location: "Sabana Norte",
+                date: "FEBRERO 2024",
+                description: "Construcción de 3,000 metros lineales de andenes bajo normativa IDU. Inclusión de losetas táctiles para invidentes, rampas de acceso y sardineles prefabricados de alta resistencia.",
+                images: [
+                    "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1591955506264-3f51322ab68c?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1574359411659-15573a21bc2c?q=80&w=1000&auto=format&fit=crop"
+                ]
+            },
+            {
+                title: "Infraestructura Hidráulica",
+                location: "Bogotá D.C.",
+                date: "ABRIL 2024",
+                description: "Instalación de tubería de concreto reforzado de 36 pulgadas para alcantarillado pluvial. Construcción de pozos de inspección, sumideros y cámaras de caída para optimizar el drenaje urbano.",
+                images: [
+                    "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1605218427368-35b0896882ce?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1590644365607-1c5a38d07399?q=80&w=1000&auto=format&fit=crop"
+                ]
+            },
+            {
+                title: "Señalización Vial",
+                location: "Cundinamarca",
+                date: "MAYO 2024",
+                description: "Suministro e instalación de señalización vertical y horizontal. Demarcación de líneas de carril, pasos peatonales y bordillos con pintura acrílica de alto tráfico y microesferas reflectivas.",
+                images: [
+                    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1568632234165-61c2d0f6c16d?q=80&w=1000&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?q=80&w=1000&auto=format&fit=crop"
+                ]
+            }
+        ];
+
+        let currentProjectIndex = 0;
+        let currentImageIndex = 0;
+
+        function openModal(index) {
+            currentProjectIndex = index;
+            currentImageIndex = 0;
+            updateModalContent();
+            document.getElementById('projectModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateModalContent() {
+            const project = projects[currentProjectIndex];
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalDate').textContent = project.date;
+            document.getElementById('modalDescription').textContent = project.description;
+            document.querySelector('#modalLocation .location-text').textContent = project.location;
+            updateImage();
+            updateIndicators();
+        }
+
+        function updateImage() {
+            const project = projects[currentProjectIndex];
+            const imgElement = document.getElementById('modalImage');
+            imgElement.style.opacity = '0';
+            setTimeout(() => {
+                imgElement.src = project.images[currentImageIndex];
+                imgElement.style.opacity = '1';
+            }, 200);
+        }
+
+        function nextImage() {
+            const project = projects[currentProjectIndex];
+            currentImageIndex = (currentImageIndex + 1) % project.images.length;
+            updateImage();
+            updateIndicators();
+        }
+
+        function prevImage() {
+            const project = projects[currentProjectIndex];
+            currentImageIndex = (currentImageIndex - 1 + project.images.length) % project.images.length;
+            updateImage();
+            updateIndicators();
+        }
+
+        function updateIndicators() {
+            const project = projects[currentProjectIndex];
+            const container = document.getElementById('imageIndicators');
+            container.innerHTML = '';
+            project.images.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all ${idx === currentImageIndex ? 'bg-orange-500 w-4' : 'bg-white/50'}`;
+                container.appendChild(dot);
+            });
+        }
+
+        // Close modal on outside click
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('projectModal') || e.target.classList.contains('min-h-screen')) {
+                closeModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
